@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update PixelBurst FX</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #141210; --panel: #1d1a17; --panel2: #25211d; --line: #322d28; --line2: #453e37; --text: #efe7da; --muted: #a0978b;
+    --hot: #ff8a2a; --hot2: #ffcf4a; --hot-hi: #ffb45a; --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 15px/1.55 var(--font); display: grid; place-items: center; padding: 40px 18px; }
+  body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 70vh; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--hot) 22%, transparent), transparent); filter: blur(30px); }
+  main { position: relative; width: min(640px, 100%); }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+  h1 b { background: linear-gradient(120deg, var(--hot-hi), var(--hot) 55%, var(--hot2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; }
+  .box h2 { font-size: 15px; margin: 0 0 6px; }
+  .box p, .box ol { margin: 6px 0 0; color: #d3cabd; }
+  .box ol { padding-left: 20px; }
+  .ver { display: inline-block; padding: 3px 12px; border-radius: 30px; background: var(--panel2); border: 1px solid var(--line2); color: var(--hot-hi); font-weight: 700; font-size: 13px; }
+  ul.notes { margin: 10px 0 0; padding-left: 20px; color: #d3cabd; }
+  a { color: var(--hot-hi); }
+  .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Update PixelBurst <b>FX</b></h1>
+  <p class="sub">Latest version: <span class="ver" id="ver">...</span></p>
+
+  <div class="box" id="newsBox" hidden><h2>What's new</h2><ul class="notes" id="notes"></ul></div>
+
+  <div class="box">
+    <h2>Windows app</h2>
+    <p>The app updates itself. When it tells you a new version is ready, press <b>Update now</b>. You can also open <b>Help &gt; Check for updates</b> at any time.</p>
+  </div>
+
+  <div class="box">
+    <h2>Bought on itch.io</h2>
+    <ol>
+      <li>Sign in at <a href="https://itch.io/my-purchases" rel="noopener">itch.io/my-purchases</a> (or open the itch app).</li>
+      <li>Find PixelBurst FX and press <b>Download</b>. The newest files are always there.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>Bought on Payhip</h2>
+    <ol>
+      <li>Open the email from Payhip you got when you bought PixelBurst FX.</li>
+      <li>Use its download link to get the newest files. Lost the email? Message the store from the <a href="https://payhip.com/b/fbmI8" rel="noopener">PixelBurst FX page</a> and it will be sent again.</li>
+    </ol>
+  </div>
+
+  <p class="foot">Your saved effects are kept when you update. For the HTML version, put the new file where the old one was.</p>
+</main>
+<script>
+  fetch('latest.json', { cache: 'no-store' }).then((r) => r.json()).then((m) => {
+    document.getElementById('ver').textContent = m.version;
+    if (m.notes && m.notes.length) {
+      const ul = document.getElementById('notes');
+      for (const n of m.notes) { const li = document.createElement('li'); li.textContent = n; ul.append(li); }
+      document.getElementById('newsBox').hidden = false;
+    }
+  }).catch(() => { document.getElementById('ver').textContent = 'see your store page'; });
+</script>
+</body>
+</html>

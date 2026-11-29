@@ -1,0 +1,13 @@
+{
+ "version": "1.0.9",
+ "shell": 1,
+ "file": "pbfx-1.0.9.bin",
+ "sha256": "06f21dcc6cf8de453bc27016e82c9298fa3d33d3bafd85f3e5c5507836ec60bb",
+ "page": "https://speedyart.github.io/pixelburst-updates/",
+ "date": "2026-11-29",
+ "notes": [
+  "Windows app: install PixelBurst FX like any other program and update it with one click",
+  "Every version now tells you when an update is out (Help > Check for updates)"
+ ],
+ "sig": "DcowQJALAGTzft4KyGERF/CfOP7dW630GnllM3o3VB7B14IpsVRgLfknf1C8zcQDp4nrXPAToVq7+43mm0VuDA=="
+}
